@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mensaje Interactivo</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    background: #f9f9fb;
+    color: #333;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    line-height: 1.4;
+  }
+
+  .buttons {
+    position: relative;
+    margin-top: 20px;
+  }
+
+  button.option {
+    font-size: 1.2rem;
+    margin: 10px;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  #yes {
+    background-color: #4CAF50;
+    color: white;
+  }
+
+  #no {
+    background-color: #f44336;
+    color: white;
+    position: absolute;
+  }
+
+  #message {
+    display: none;
+    margin-top: 30px;
+    font-size: 1.4rem;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.6s ease;
+    line-height: 1.5;
+  }
+
+  #message.show {
+    display: block;
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @keyframes floatHeart {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-120px) scale(1.5); opacity: 0; }
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 2rem;
+    color: #ff3366;
+    animation: floatHeart 1.2s ease-out forwards;
+  }
+
+  @keyframes shake {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(5px, 0); }
+    50% { transform: translate(-5px, 0); }
+    75% { transform: translate(5px, 0); }
+    100% { transform: translate(0, 0); }
+  }
+
+  .shake {
+    animation: shake 0.5s;
+  }
+</style>
+</head>
+<body>
+  <h1 id="mainText">
+    𝓜𝓮 𝓰𝓾𝓼𝓽𝓪𝓼, 𝓛𝓲𝔃, 𝔂 𝓷𝓸 𝓶𝓮 𝓲𝓶𝓹𝓸𝓻𝓽𝓪 𝓲𝓻 𝓵𝓮𝓷𝓽𝓸 𝓬𝓸𝓶𝓸 𝓾𝓷𝓪 𝓽𝓸𝓻𝓽𝓾𝓰𝓪. 𝓛𝓸 𝓫𝓾𝓮𝓷𝓸 𝓼𝓲𝓮𝓶𝓹𝓻𝓮 𝓼𝓮 𝓱𝓪𝓬𝓮 𝓮𝓼𝓹𝓮𝓻𝓪𝓻, 𝔂 𝓽ú 𝓷𝓸 𝓮𝓻𝓮𝓼 𝓵𝓪 𝓮𝔁𝓬𝓮𝓹𝓬𝓲ó𝓷. 𝓢𝓲𝓷 𝓹𝓻𝓲𝓼𝓪 𝓹𝓮𝓻𝓸 𝓼𝓲𝓷 𝓹𝓪𝓾𝓼𝓪, 𝓼𝓲 𝓿𝓪𝓵𝓮 𝓵𝓪 𝓹𝓮𝓷𝓪, 𝓶𝓮 𝓮𝓷𝓬𝓪𝓷𝓽𝓪𝓻í𝓪 𝓼𝓮𝓰𝓾𝓲𝓻 𝓱𝓪𝓫𝓵𝓪𝓷𝓭𝓸 𝓬𝓸𝓷𝓽𝓲𝓰𝓸. 𝓪𝓼í 𝓺𝓾𝓮 𝓹𝓸𝓻 𝓯𝓪𝓿𝓸𝓻 𝓮𝓵𝓲𝓰𝓮 𝓾𝓷𝓪 𝓸𝓹𝓬ió𝓷... 😉😉
+  </h1>
+
+  <div class="buttons">
+    <button id="yes" class="option">Sí ❤️</button>
+    <button id="no" class="option">No 💔</button>
+  </div>
+
+  <div id="message">
+    𝓢𝓪𝓫í𝓪 𝓺𝓾𝓮 𝓽𝓸𝓶𝓪𝓻í𝓪𝓼 𝓵𝓪 𝓶𝓮𝓳𝓸𝓻 𝓭𝓮𝓬𝓲𝓼𝓲ó𝓷 😅😂😂
+  </div>
+
+  <audio id="sound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6d2fdd1e85.mp3?filename=success-fanfare-trumpets-6185.mp3"></audio>
+
+  <script>
+    const yesBtn = document.getElementById('yes');
+    const noBtn = document.getElementById('no');
+    const message = document.getElementById('message');
+    const sound = document.getElementById('sound');
+
+    // Botón NO se mueve
+    noBtn.addEventListener('mouseover', () => {
+      noBtn.classList.add('shake');
+      setTimeout(() => noBtn.classList.remove('shake'), 500);
+      const maxX = window.innerWidth - noBtn.offsetWidth;
+      const maxY = window.innerHeight - noBtn.offsetHeight;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    // Botón SÍ acción
+    yesBtn.addEventListener('click', () => {
+      message.classList.add('show');
+      sound.play();
+      for (let i = 0; i < 10; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.textContent = '❤️';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.top = window.innerHeight / 2 + 'px';
+        heart.style.fontSize = 20 + Math.random() * 30 + 'px';
+        heart.style.animationDuration = 1 + Math.random() * 1.5 + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2500);
+      }
+    });
+  </script>
+</body>
+</html>
