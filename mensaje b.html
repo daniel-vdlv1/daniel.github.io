@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mensaje interactivo</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    background: #f9f9fb;
+    color: #333;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+  .editor {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    padding: 20px;
+    margin-bottom: 30px;
+    width: 90%;
+    max-width: 400px;
+  }
+  .editor input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+  .editor button {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+  .buttons {
+    position: relative;
+    margin-top: 20px;
+  }
+  button.option {
+    font-size: 1.2rem;
+    margin: 10px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  #yes {
+    background-color: #4CAF50;
+    color: white;
+  }
+  #no {
+    background-color: #f44336;
+    color: white;
+    position: absolute;
+  }
+  #message {
+    display: none;
+    margin-top: 30px;
+    font-size: 1.4rem;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.6s ease;
+  }
+  #message.show {
+    display: block;
+    opacity: 1;
+    transform: scale(1);
+  }
+  @keyframes floatHeart {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-120px) scale(1.5); opacity: 0; }
+  }
+  .heart {
+    position: absolute;
+    font-size: 2rem;
+    color: #ff3366;
+    animation: floatHeart 1.2s ease-out forwards;
+  }
+  @keyframes shake {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(5px, 0); }
+    50% { transform: translate(-5px, 0); }
+    75% { transform: translate(5px, 0); }
+    100% { transform: translate(0, 0); }
+  }
+  .shake {
+    animation: shake 0.5s;
+  }
+  #whatsappLink {
+    display: none;
+    margin-top: 10px;
+    color: #4CAF50;
+    font-weight: bold;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+  <div class="editor">
+    <input type="text" id="mainTextInput" placeholder="Escribe el mensaje principal" value="¿Querés intentar algo conmigo? 😏">
+    <input type="text" id="finalTextInput" placeholder="Escribe el mensaje final" value="Sabía que tomarías la mejor decisión ❤️">
+    <button id="updateText">Actualizar mensajes</button>
+    <hr>
+    <input type="text" id="phoneInput" placeholder="Número de WhatsApp (ej: 59112345678)">
+    <button id="generateLink">Generar Link</button>
+    <a id="whatsappLink" href="#" target="_blank">Abrir WhatsApp</a>
+  </div>
+
+  <h1 id="mainText">¿Querés intentar algo conmigo? 😏</h1>
+  <div class="buttons">
+    <button id="yes" class="option">Sí ❤️</button>
+    <button id="no" class="option">No 💔</button>
+  </div>
+  <div id="message">Sabía que tomarías la mejor decisión ❤️</div>
+  <audio id="sound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6d2fdd1e85.mp3?filename=success-fanfare-trumpets-6185.mp3"></audio>
+
+  <script>
+    const yesBtn = document.getElementById('yes');
+    const noBtn = document.getElementById('no');
+    const message = document.getElementById('message');
+    const sound = document.getElementById('sound');
+    const mainText = document.getElementById('mainText');
+    const mainTextInput = document.getElementById('mainTextInput');
+    const finalTextInput = document.getElementById('finalTextInput');
+    const updateText = document.getElementById('updateText');
+
+    const phoneInput = document.getElementById('phoneInput');
+    const generateLink = document.getElementById('generateLink');
+    const whatsappLink = document.getElementById('whatsappLink');
+
+    // Botón NO se mueve
+    noBtn.addEventListener('mouseover', () => {
+      noBtn.classList.add('shake');
+      setTimeout(() => noBtn.classList.remove('shake'), 500);
+      const maxX = window.innerWidth - noBtn.offsetWidth;
+      const maxY = window.innerHeight - noBtn.offsetHeight;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    // Botón SÍ acción
+    yesBtn.addEventListener('click', () => {
+      message.classList.add('show');
+      sound.play();
+      for (let i = 0; i < 10; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.textContent = '❤️';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.top = window.innerHeight / 2 + 'px';
+        heart.style.fontSize = 20 + Math.random() * 30 + 'px';
+        heart.style.animationDuration = 1 + Math.random() * 1.5 + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2500);
+      }
+    });
+
+    // Actualizar textos
+    updateText.addEventListener('click', () => {
+      mainText.textContent = mainTextInput.value;
+      message.textContent = finalTextInput.value;
+    });
+
+    // Generar link de WhatsApp
+    generateLink.addEventListener('click', () => {
+      const phone = phoneInput.value.replace(/\D/g,''); // solo números
+      const messageText = encodeURIComponent(mainTextInput.value);
+      if(phone && messageText){
+        const url = `https://wa.me/${phone}?text=${messageText}`;
+        whatsappLink.href = url;
+        whatsappLink.style.display = 'inline-block';
+        whatsappLink.textContent = "Abrir WhatsApp ✅";
+      } else {
+        alert("Por favor ingresa número y mensaje válido");
+      }
+    });
+  </script>
+</body>
+</html>
